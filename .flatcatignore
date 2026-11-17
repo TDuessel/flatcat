@@ -1,0 +1,16 @@
+# This repository filters its own context documents with the same language it
+# implements. Syntax is .gitignore's; see README.md.
+
+# Build and cache noise: never content.
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Transient, branch-only material. A plan describes what does not yet exist.
+plan/
+
+# A context document is an output, not a source.
+context.md
