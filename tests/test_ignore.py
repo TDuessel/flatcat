@@ -56,6 +56,22 @@ class IgnoreRuleTest(unittest.TestCase):
         self.assertIgnored("a/b1.txt", "b?.txt")
         self.assertKept("a/b12.txt", "b?.txt")
 
+    def test_character_class_matches_one_listed_character(self):
+        self.assertIgnored("mod.pyc", "*.py[cod]")
+        self.assertIgnored("mod.pyo", "*.py[cod]")
+        self.assertIgnored("mod.pyd", "*.py[cod]")
+        self.assertIgnored("src/a/b/mod.pyc", "*.py[cod]")
+        self.assertKept("mod.py", "*.py[cod]")
+        self.assertKept("mod.pyx", "*.py[cod]")
+        self.assertKept("mod.pycod", "*.py[cod]")      # one character, not a string
+        self.assertKept("a/mod.pyc.txt", "*.py[cod]")  # a whole name, not a prefix
+
+    def test_character_class_supports_ranges_and_negation(self):
+        self.assertIgnored("mod.py3", "*.py[0-9]")
+        self.assertKept("mod.pyx", "*.py[0-9]")
+        self.assertIgnored("mod.pyx", "*.py[!cd]")
+        self.assertKept("mod.pyc", "*.py[!cd]")
+
     def test_trailing_spaces_are_stripped_unless_escaped(self):
         self.assertIgnored("a.md", "*.md ")
         self.assertKept("a.md", "*.md\\ ")
