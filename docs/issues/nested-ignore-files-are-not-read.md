@@ -1,6 +1,13 @@
 # Nested ignore files are not read
 
-Status: open · Opened: 2026-11-17
+Status: resolved · Opened: 2026-11-17 · Closed: 2026-11-18
+
+Resolved on 2026-11-18: there is no nesting, by decision --
+`docs/decisions/0002-no-nested-ignore-files.md`. One ignore file, at the
+repository root, read from the working tree; nested files are never read at any
+depth. The question this issue asked was whether the tool wants nesting at all,
+and that is the question it closes. The reasoning below stays as the record of
+what was weighed.
 
 `flatcat` reads exactly one `.flatcatignore`, at the repository root. Git
 allows a `.gitignore` in every directory, scoped to that directory, and the

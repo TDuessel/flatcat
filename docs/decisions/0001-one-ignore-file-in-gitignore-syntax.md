@@ -51,5 +51,5 @@ twenty, and impossible to share across a team.
 have needed a spec, a parser and documentation. The expressive power is not
 needed: the question is always "is this path in or out".
 
-**Nested `.flatcatignore` files, as git allows.** Not implemented; see
-`docs/issues/nested-ignore-files-are-not-read.md`.
+**Nested `.flatcatignore` files, as git allows.** Not implemented, and now
+rejected on principle; see `docs/decisions/0002-no-nested-ignore-files.md`.

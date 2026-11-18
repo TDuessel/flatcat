@@ -10,9 +10,10 @@ ref ──▶ commit ──▶ tree ──▶ entries ──▶ filter ──▶
 ```
 
 Every arrow reads from the **git object store**. Nothing reads the working
-tree, and nothing writes to the repository. That single rule is what makes a
-document reproducible: the checkout may be dirty, may be on another branch, or
-may not exist at all.
+tree -- except the ignore file, deliberately, so that a filter can be tuned
+without committing (ADR 0001) -- and nothing writes to the repository. That
+rule is what makes a document reproducible: the checkout may be dirty, may be
+on another branch, or may not exist at all.
 
 ## Modules
 
