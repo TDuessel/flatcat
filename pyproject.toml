@@ -8,6 +8,8 @@ version = "0.1.0"
 description = "Flatten one git commit into a single context document"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
 classifiers = [
     "Programming Language :: Python :: 3",
