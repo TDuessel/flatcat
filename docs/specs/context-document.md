@@ -34,9 +34,9 @@ Sections after the preamble are present only when they have content.
 
 1. **A file is either verbatim or named.** No summaries, no excerpts, no
    ellipses inside a file body.
-2. **Silence is never ambiguous.** Every path that exists at the commit but is
-   not shown is listed in `# Not inlined`, with a reason. Filtered paths are
-   counted in the frontmatter; `--list-filtered` names them.
+2. **Silence is never ambiguous.** Filtered paths are counted in the
+   frontmatter; `--list-filtered` names them.  Every other path that exists at
+   the commit but is not shown is listed in `# Not inlined`, with a reason.
 3. **Headings are the container's own.** The container uses `#` for its
    sections and `##` for a file path. Content is always inside a fence, so a
    heading inside an inlined file is not a heading and cannot be confused with
